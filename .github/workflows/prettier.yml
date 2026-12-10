@@ -3,12 +3,10 @@ name: Prettier code formatter
 on:
   pull_request:
     branches:
-      - master
-      - main
+      - dev
   push:
     branches:
-      - master
-      - main
+      - dev
 
 jobs:
   check:
