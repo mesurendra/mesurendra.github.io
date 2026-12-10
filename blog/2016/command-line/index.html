@@ -1,458 +1,186 @@
-<!DOCTYPE html>
-<html>
+<!DOCTYPE html> <html lang="en"> <head> <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> <meta charset="utf-8"> <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"> <meta http-equiv="X-UA-Compatible" content="IE=edge"> <title> Command Line Tips and Tricks | Surendra Sedhai </title> <meta name="author" content="Surendra Sedhai"> <meta name="description" content="Shortcuts, wildcards, pipelines and cron, with a wildcard playground, a pipeline you can step through and a cron translator."> <meta name="keywords" content="machine learning, recommender systems, data science"> <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; font-src 'self' data: https:; media-src 'self' https:; frame-src 'self' https:; connect-src 'self' https:;"> <style>
+  :root {
+    --max-content-width: 800px;
+  }
+</style> <link rel="stylesheet" href="/assets/css/tailwind.css?v=50c64c15cbb9fd1ce6056fdb8bcb4b62"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tocbot@4.36.4/dist/tocbot.css" integrity="sha256-zTN0r+0OKaIv2xqeNNIYxNk0pWJ6+IqPGc1iDgVzWF0=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css" integrity="sha256-MVopmdyC2tYTiJ8wlktf0uh0v4NgT+vNdyVFepi7Q0c=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.5/css/academicons.min.css" integrity="sha256-SzrCOBJbGVFMahewkgjwnApaV2+av1DwMAA+/QGLyZw=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/scholar-icons@1.0.3/css/scholar-icons.css" integrity="sha256-VY3hHVj/hNX3fYG6wtbA6TcKJQl7+FthzGSyIB64klY=" crossorigin="anonymous"> <link defer rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons&amp;display=swap"> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-github.css?v=591dab5a4e56573bf4ef7fd332894c99" media="" id="highlight_theme_light"> <link rel="shortcut icon" href="data:image/svg+xml,&lt;svg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20100%20100%22&gt;&lt;text%20y=%22.9em%22%20font-size=%2290%22&gt;%E2%9A%9B%EF%B8%8F&lt;/text&gt;&lt;/svg&gt;"> <link rel="stylesheet" href="/assets/css/main.css?v=3116ba77db9ee1581d05bb3e86fbf7f1"> <link rel="canonical" href="https://mesurendra.github.io/blog/2016/command-line/"> <script src="/assets/js/theme.js?v=5286c3e4c334d0ecb8fc0c40ff4fa7ec"></script> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-native.css?v=5847e5ed4a4568527aa6cfab446049ca" media="none" id="highlight_theme_dark"> <script>
+    initTheme();
+  </script> </head> <body class="fixed-top-nav "> <header> <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" role="navigation"> <div class="container"> <a class="navbar-brand title font-weight-lighter" href="/"> <span class="font-weight-bold">Surendra</span> Sedhai </a> <button class="navbar-toggler collapsed navbar-toggler-main" type="button" data-nav-toggle="navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar top-bar"></span> <span class="icon-bar middle-bar"></span> <span class="icon-bar bottom-bar"></span> </button> <div class="collapse navbar-collapse navbar-collapse-main" id="navbarNav"> <ul class="navbar-nav navbar-menu-list flex-nowrap"> <li class="nav-item "> <a class="nav-link" href="/">About </a> </li> <li class="nav-item active"> <a class="nav-link" href="/blog/">Blog </a> </li> <li class="nav-item "> <a class="nav-link" href="/publications/">Publications </a> </li> <li class="nav-item"> <button id="search-toggle" type="button" title="Search" aria-label="Open search"> <span class="nav-link">ctrl k <i class="fa-solid fa-magnifying-glass"></i></span> </button> </li> <li class="toggle-container"> <button id="light-toggle" type="button" title="Change theme" aria-label="Change color theme"> <i class="fa-half-sun-moon" id="light-toggle-system"></i> <i class="fa-solid fa-moon" id="light-toggle-dark"></i> <i class="fa-solid fa-sun" id="light-toggle-light"></i> </button> </li> </ul> </div> </div> </nav> <progress id="progress" value="0"> <div class="progress-container"> <span class="progress-bar"></span> </div> </progress> </header> <div class="container mt-5" role="main"> <div class="row"> <div class="col-sm-3"> <nav id="toc-sidebar" class="sticky-top toc toc-sidebar" aria-label="Table of contents" data-toc-collapse="expanded" data-toc-collapse-depth=""></nav> </div> <div class="col-sm-9"> <div class="post"> <header class="post-header"> <h1 class="post-title">Command Line Tips and Tricks</h1> <p class="post-meta"> Created on June 23, 2016 </p> <p class="post-tags"> <a href="/blog/2016"> <i class="fa-solid fa-calendar fa-sm"></i> 2016 </a>   ·   <a href="/blog/tag/terminal"> <i class="fa-solid fa-hashtag fa-sm"></i> terminal</a> </p> </header> <article class="post-content"> <div id="markdown-content"> <link rel="stylesheet" href="/assets/css/post-widgets.css"> <p>The shell tricks I use every day. They work in bash and zsh on Linux and macOS; GNU-only ones are marked.</p> <div class="pw pw-term" data-pw="terminal"></div> <h2 id="keyboard-shortcuts">Keyboard shortcuts</h2> <table> <thead> <tr> <th>Keys</th> <th>Does</th> </tr> </thead> <tbody> <tr> <td> <kbd>Ctrl</kbd>+<kbd>r</kbd> </td> <td>Search history (press again for older matches)</td> </tr> <tr> <td> <kbd>Ctrl</kbd>+<kbd>g</kbd> </td> <td>Cancel the search</td> </tr> <tr> <td> <kbd>Ctrl</kbd>+<kbd>u</kbd> </td> <td>Delete everything before the cursor</td> </tr> <tr> <td> <kbd>Ctrl</kbd>+<kbd>w</kbd> </td> <td>Delete the word before the cursor</td> </tr> <tr> <td> <kbd>Ctrl</kbd>+<kbd>l</kbd> </td> <td>Clear the screen</td> </tr> <tr> <td><kbd>Tab</kbd></td> <td>Complete a command or path</td> </tr> </tbody> </table> <p>Prefer vi keys? Add <code class="language-plaintext highlighter-rouge">set -o vi</code> to your <code class="language-plaintext highlighter-rouge">.bashrc</code>.</p> <div class="language-shell highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">cd</span> -        <span class="c"># back to the previous directory</span>
+<span class="nb">sudo</span> <span class="o">!!</span>     <span class="c"># re-run the last command as root</span>
+<span class="nb">history</span> | <span class="nb">grep </span>mysql
+</code></pre></div></div> <h2 id="wildcards">Wildcards</h2> <div class="pw" data-pw="glob"></div> <h2 id="brace-expansion">Brace expansion</h2> <p>The shell expands braces <strong>before</strong> the command runs:</p> <div class="language-shell highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">mkdir</span> <span class="nt">-p</span> work/<span class="o">{</span>d1,d2<span class="o">}</span>/<span class="o">{</span>src,bin,bak<span class="o">}</span>   <span class="c"># 6 directories in one go</span>
+<span class="nb">mv </span>notes.<span class="o">{</span>txt,md<span class="o">}</span>                     <span class="c"># = mv notes.txt notes.md</span>
+<span class="nb">echo mv </span>notes.<span class="o">{</span>txt,md<span class="o">}</span>                <span class="c"># preview any expansion with echo</span>
+</code></pre></div></div> <h2 id="finding-files">Finding files</h2> <div class="language-shell highlighter-rouge"><div class="highlight"><pre class="highlight"><code>find <span class="nb">.</span> <span class="nt">-name</span> workspace                       <span class="c"># by name</span>
+find <span class="nb">.</span> <span class="nt">-type</span> f <span class="nt">-mtime</span> 0 <span class="nt">-iname</span> <span class="s2">"*.mp3"</span>       <span class="c"># files changed in the last 24 h, any-case name</span>
+find <span class="nb">.</span> <span class="nt">-mmin</span> <span class="nt">-10</span>                             <span class="c"># changed in the last 10 minutes</span>
+find <span class="nb">.</span> <span class="nt">-name</span> <span class="s2">"*.txt"</span> <span class="nt">-print0</span> | xargs <span class="nt">-0</span> <span class="nb">grep</span> <span class="nt">-l</span> linux   <span class="c"># .txt files containing "linux"</span>
+find <span class="nb">.</span> <span class="nt">-type</span> f | <span class="nb">wc</span> <span class="nt">-l</span>                       <span class="c"># count files</span>
+</code></pre></div></div> <p>Quote patterns (<code class="language-plaintext highlighter-rouge">"*.mp3"</code>) so <code class="language-plaintext highlighter-rouge">find</code> sees them, not the shell.</p> <h2 id="pipelines">Pipelines</h2> <p>Small commands snap together with <code class="language-plaintext highlighter-rouge">|</code>. Here’s a classic for killing processes by name:</p> <div class="pw" data-pw="pipe"></div> <p>The one-word version is <code class="language-plaintext highlighter-rouge">pkill -f mypattern</code>. To free a port: <code class="language-plaintext highlighter-rouge">lsof -t -i :4000 | xargs kill</code>.</p> <p>Chain commands by exit status:</p> <table> <thead> <tr> <th>Operator</th> <th>Runs <code class="language-plaintext highlighter-rouge">b</code> </th> </tr> </thead> <tbody> <tr> <td><code class="language-plaintext highlighter-rouge">a ; b</code></td> <td>always</td> </tr> <tr> <td><code class="language-plaintext highlighter-rouge">a &amp;&amp; b</code></td> <td>only if <code class="language-plaintext highlighter-rouge">a</code> works</td> </tr> <tr> <td><code>a || b</code></td> <td>only if <code class="language-plaintext highlighter-rouge">a</code> failed</td> </tr> </tbody> </table> <div class="language-shell highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">mkdir</span> <span class="nt">-p</span> out <span class="o">&amp;&amp;</span> <span class="nb">tar</span> <span class="nt">-xvf</span> ~/archive.tar <span class="nt">-C</span> out
+</code></pre></div></div> <h2 id="scheduling-with-cron">Scheduling with cron</h2> <p><code class="language-plaintext highlighter-rouge">crontab -e</code> edits your schedule, <code class="language-plaintext highlighter-rouge">crontab -l</code> lists it, and <code class="language-plaintext highlighter-rouge">crontab -r</code> <strong>deletes all of it</strong>.</p> <div class="pw" data-pw="cron"></div> <h2 id="archives-disk-and-permissions">Archives, disk and permissions</h2> <div class="language-shell highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">tar</span> <span class="nt">-czvf</span> backup.tar.gz dir1 dir2    <span class="c"># create (z = gzip)</span>
+<span class="nb">tar</span> <span class="nt">-xvf</span> backup.tar.gz               <span class="c"># extract</span>
+<span class="nb">df</span> <span class="nt">-h</span>                                <span class="c"># free space per disk</span>
+<span class="nb">du</span> <span class="nt">-sh</span> <span class="k">*</span> | <span class="nb">sort</span> <span class="nt">-h</span> | <span class="nb">tail</span>            <span class="c"># biggest things here</span>
+<span class="nb">chmod</span> +x script.sh                   <span class="c"># make executable</span>
+<span class="nb">alias </span><span class="nv">la</span><span class="o">=</span><span class="s2">"ls -al"</span>                    <span class="c"># shortcuts for long commands</span>
+</code></pre></div></div> <h2 id="remote-machines">Remote machines</h2> <div class="language-shell highlighter-rouge"><div class="highlight"><pre class="highlight"><code>ssh <span class="nt">-p</span> 2222 user@host                       <span class="c"># non-default port</span>
+scp file user@host:~/                       <span class="c"># local → remote</span>
+scp user@host:~/file <span class="nb">.</span>                      <span class="c"># remote → local</span>
+scp user1@host1:~/f user2@host2:~/          <span class="c"># remote → remote</span>
+</code></pre></div></div> <p>Newer OpenSSH routes remote → remote copies through your machine; add <code class="language-plaintext highlighter-rouge">-R</code> to copy directly.</p> <h2 id="odds-and-ends">Odds and ends</h2> <div class="language-shell highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">seq </span>20 | <span class="nb">shuf</span>       <span class="c"># random order, e.g. for presentations (GNU)</span>
+whatis <span class="nb">chmod</span>        <span class="c"># one-line description</span>
+whereis <span class="nb">ls</span>          <span class="c"># binary and man page locations</span>
+</code></pre></div></div> <script src="/assets/js/posts/terminal-demo.js" defer></script> <script src="/assets/js/posts/cli-widgets.js" defer></script> </div> </article> <br> <hr> <br> <h2 class="text-3xl font-semibold mb-4 mt-12">Enjoy Reading This Article?</h2> <p class="mb-2">Here are some more articles you might like to read next:</p> <ul class="list-disc pl-7 my-3 space-y-2 marker:text-[var(--global-theme-color)]"> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/blog/2018/tmux_cheatsheet/">tmux Cheatsheet</a> </li> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/blog/2017/Backprop/">Backpropagation Demystified</a> </li> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/blog/2017/central-limit-theorem/">The Central Limit Theorem: Why Averages Look Like Bells</a> </li> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/blog/2017/simpsons-paradox/">Simpson's Paradox: Better in Every Group, Worse Overall</a> </li> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/blog/2017/visual-bayes/">Visual Explanation of Bayes Rule</a> </li> </ul> </div> </div> </div> </div> <footer class="fixed-bottom" role="contentinfo"> <div class="container mt-0"> © Copyright 2026 Surendra Sedhai. </div> </footer> <script>
+  window.alFolio = {
+    compatBootstrap: false
+  };
+</script> <script src="/assets/js/nav-toggle.js?v=141bd79a73ebc0f0b6ea58e440ae79fc"></script> <script defer src="https://cdn.jsdelivr.net/npm/masonry-layout@4.2.2/dist/masonry.pkgd.min.js" integrity="sha256-Nn1q/fx0H7SNLZMQ5Hw5JLaTRZp0yILA/FRexe19VdI=" crossorigin="anonymous"></script> <script defer src="https://cdn.jsdelivr.net/npm/imagesloaded@5.0.0/imagesloaded.pkgd.min.js" integrity="sha256-htrLFfZJ6v5udOG+3kNLINIKh2gvoKqwEhHYfTTMICc=" crossorigin="anonymous"></script> <script defer src="/assets/js/masonry.js?v=e49affc7bd2646f6acdad1dbe02c2359" type="text/javascript"></script> <script defer type="text/javascript" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI=" crossorigin="anonymous"></script> <script src="/assets/al_math/js/mathjax-setup.js"></script> <script src="/assets/js/tooltips-setup.js?v=fe487e99db6c43751e6e7bdb2d6a0611"></script> <script defer src="https://cdn.jsdelivr.net/npm/tocbot@4.36.4/dist/tocbot.min.js" integrity="sha256-lo/r+jQ81wWrxdIiiiEEd538z4+dTJTt+leOuAS7GCw=" crossorigin="anonymous"></script> <script src="/assets/js/no_defer.js?v=53b1b1a645525975c963ce8bf8bfefcf"></script> <script defer src="/assets/js/common.js?v=87baac90f765f2f3362dcf6aaf312a8a"></script> <script defer src="/assets/js/copy_code.js?v=c8a01c11a92744d44b093fc3bda915df" type="text/javascript"></script> <script defer src="/assets/js/jupyter_new_tab.js?v=896d254890d9b47f0281f63bfccf0dee"></script> <script async src="https://d1bxh8uas1mnw7.cloudfront.net/assets/embed.js"></script> <script async src="https://badge.dimensions.ai/badge.js"></script> <script defer src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous"></script> <script defer src="/assets/al_img_tools/js/zoom.js"></script> <script defer src="/assets/js/progress-bar.js?v=499464c5c63ced6cf7ad62509f1e2610" type="text/javascript"></script> <script src="https://cdn.jsdelivr.net/npm/vanilla-back-to-top@7.2.1/dist/vanilla-back-to-top.min.js" integrity="sha256-uMJJ3EoTyfRBoTbR+lrfu1uRQ87RZG8AR3cVNuQVeFg=" crossorigin="anonymous"></script> <script>
+    addBackToTop();
+  </script> <script type="module" src="/assets/al_search/js/search/ninja-keys.min.js"></script> <ninja-keys hidebreadcrumbs noautoloadmdicons placeholder="Type to start searching"></ninja-keys> <script src="/assets/al_search/js/search-setup.js"></script> <script>
+// get the ninja-keys element
+const ninja = document.querySelector('ninja-keys');
 
-  <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width initial-scale=1" />
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
-
-  <title>Surendra Sedhai | Command Line Tips and Tricks</title>
-  <meta name="description" content="Lets explore :) .
-">
-
-  <link rel="shortcut icon" href="/assets/img/favicon.ico">
-
-  <link rel="stylesheet" href="/assets/css/main.css">
-  <link rel="canonical" href="/blog/2016/command-line/">
-</head>
-
-
-  <body>
-
-    <header class="site-header">
-
-  <div class="wrapper">
-
-    
-    <span class="site-title">
+// add the home and posts menu items
+ninja.data = [{
+    id: "nav-about",
+    title: "About",
+    section: "Navigation",
+    handler: () => {
+      window.location.href = "/";
+    },
+  },{id: "nav-blog",
+          title: "Blog",
+          description: "",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/blog/";
+          },
+        },{id: "nav-publications",
+          title: "Publications",
+          description: "",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/publications/";
+          },
+        },{id: "post-tmux-cheatsheet",
         
-        <a href="/" style="color:white"><strong>Surendra</strong>  Sedhai</a>
-    </span>
-    
-
-    <nav class="site-nav" >
-
-      <div class="trigger" style="color:white">
-        <!-- About -->
-        <a class="page-link"  style="color:white" href="/">About</a>
-
-        <!-- Blog -->
-        <a class="page-link" style="color:white" href="/blog/">Blog</a>
-
-        <!-- Pages -->
+          title: "tmux Cheatsheet",
         
+        description: "Sessions, windows and panes in one page, plus a pretend tmux you can drive with the real keys.",
+        section: "Posts",
+        handler: () => {
           
-        
+            window.location.href = "/blog/2018/tmux_cheatsheet/";
           
+        },
+      },{id: "post-backpropagation-demystified",
         
-          
+          title: "Backpropagation Demystified",
         
+        description: "Chain rule plus reuse. Build backprop up from one weight, to a deep chain where gradients vanish, to a real network you can step through.",
+        section: "Posts",
+        handler: () => {
           
-            <a class="page-link"  style="color:white"  href="/publications/">Publications</a>
+            window.location.href = "/blog/2017/Backprop/";
           
+        },
+      },{id: "post-the-central-limit-theorem-why-averages-look-like-bells",
         
-          
+          title: "The Central Limit Theorem: Why Averages Look Like Bells",
         
-
-        <!-- CV link -->
-        <!-- <a class="page-link" href="/assets/pdf/CV.pdf">vitae</a> -->
-
-      </div>
-    </nav>
-
-  </div>
-
-</header>
-
-
-
-    <div class="page-content">
-      <div class="wrapper">
-        <div class="post">
-
-  <header class="post-header">
-    
-
-    <h1 class="post-title">Command Line Tips and Tricks</h1>
-    <p class="post-meta">June 23, 2016</p>
-  </header>
-
-  <article class="post-content">
-    <h3 id="moving-cursor-in-commandline">Moving cursor in commandline</h3>
-<div class="language-shell highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># Clears the entire line (press ctrl and u together)</span>
-<span class="nv">$ctrl</span> + u
-
-<span class="c"># Delete word before the cursor</span>
-<span class="nv">$ctrl</span> + w
-
-<span class="c"># I rarely use above keys since i joined vi camp:P</span>
-<span class="c"># Enjoy the power of vi in command line</span>
-<span class="c"># I really love it so its in may .bash_profile :)</span>
-<span class="nv">$set</span> <span class="nt">-o</span> vi
-</code></pre></div></div>
-<h3 id="show-working-directory">Show working directory</h3>
-<div class="language-shell highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nv">$pwd</span>
-</code></pre></div></div>
-
-<h3 id="listing-file">Listing file</h3>
-<div class="language-shell highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># List all file and folder in directory ~/Desktop with additional information</span>
-<span class="nv">$ls</span> <span class="nt">-al</span> ~/Deskop
-
-<span class="c"># List all the file having 2 character extension</span>
-<span class="nv">$ls</span> <span class="k">*</span>.??
-
-<span class="c"># List file start with k or s</span>
-<span class="nv">$ls</span> <span class="o">[</span>ks]<span class="k">*</span>
-
-<span class="c"># List all file whose first character is not k or s</span>
-<span class="nv">$ls</span> <span class="o">[!</span>ks]<span class="k">*</span>
-
-<span class="c"># List file whose second character is u or i</span>
-<span class="nv">$ls</span> ?[ui]<span class="k">*</span>
-</code></pre></div></div>
-
-<h3 id="change-directory">Change Directory</h3>
-<div class="language-shell highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># Take you to home directory</span>
-<span class="nv">$cd</span>
-
-<span class="c"># Change directory to Documents</span>
-<span class="nv">$cd</span> Documents/
-
-<span class="c"># Take you to previous directory</span>
-<span class="nv">$cd</span> ..
-
-<span class="c"># Move last working directory</span>
-<span class="nv">$cd</span> -
-</code></pre></div></div>
-
-<h3 id="make-directory">Make directory</h3>
-<div class="language-shell highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># Make entire complex directory trees  inside current location ./work/a/b/c</span>
-<span class="nv">$ </span>mkdir <span class="nt">-p</span> work/a/b/c
-
-<span class="c"># Make directory tree</span>
-<span class="nv">$mkdir</span> <span class="nt">-p</span> work/<span class="o">{</span>d1,d2<span class="o">}</span>/<span class="o">{</span>src,bin,bak<span class="o">}</span>
-</code></pre></div></div>
-
-<h3 id="delete-files-and-folder">Delete files and folder</h3>
-<div class="language-shell highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># Remove unwoantedFile.txt</span>
-<span class="nv">$rm</span>  unwoantedFile.txt
-
-<span class="c"># Remove all file having extension .pyc</span>
-<span class="nv">$rm</span> <span class="k">*</span>.pyc
-
-<span class="c"># Remove directory unwnatedFolder</span>
-<span class="nv">$rm</span> <span class="nt">-r</span> unwnatedFolder
-</code></pre></div></div>
-
-<h3 id="rename-file">Rename file</h3>
-<div class="language-shell highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># Change the name of the file from  file.txt text to file.xml</span>
-<span class="c"># Both commands do same work. Personally i prefer second one :)</span>
-<span class="nv">$mv</span> /home/abc/file.txt /home/abc/file.xml
-<span class="nv">$mv</span> /home/abc/file.<span class="o">{</span>txt,xml<span class="o">}</span>
-</code></pre></div></div>
-
-<h3 id="copy-file">Copy file</h3>
-<div class="language-shell highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nv">$cp</span>  /source/folder/a.txt /destination/a.txt
-</code></pre></div></div>
-
-<h3 id="searching-files">Searching files</h3>
-<div class="language-shell highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># Find files/Folder haveing name workspace</span>
-<span class="nv">$find</span> <span class="nb">.</span> <span class="nt">-name</span>  workspace
-
-<span class="c"># Find file  used in last 10 mins</span>
-<span class="nv">$find</span> / <span class="nt">-mmin</span> <span class="nt">-10</span>
-
-<span class="c"># Find files modified between now and 1 day ago  (i.e., within the past 24 hours)</span>
-<span class="nv">$find</span> <span class="nb">.</span> <span class="nt">-mtime</span> 0
-
-<span class="c"># Find files modified less than 1 day ago  (i.e., within the past 24 hours, as before)</span>
-<span class="nv">$find</span> <span class="nb">.</span> <span class="nt">-mtime</span> <span class="nt">-1</span>
-
-<span class="c"># Find files modified between 24 and 48 hours ago</span>
-<span class="nv">$find</span> <span class="nb">.</span> <span class="nt">-mtime</span> 1
-
-<span class="c"># Find files modified more than 48 hours ago</span>
-<span class="nv">$find</span> <span class="nb">.</span> <span class="nt">-mtime</span> +1
-
-<span class="c"># Find files modified between  6 and 9 minutes ago</span>
-<span class="nv">$find</span> <span class="nb">.</span> <span class="nt">-mmin</span> +5 <span class="nt">-mmin</span> <span class="nt">-10</span>
-
-<span class="c"># These options can be combined</span>
-<span class="nv">$find</span> <span class="nb">.</span> <span class="nt">-type</span> f <span class="nt">-mtime</span> 0 <span class="nt">-iname</span> <span class="k">*</span>.mp
-
-<span class="c"># Find file which has permission 644</span>
-<span class="nv">$find</span> <span class="nb">.</span> <span class="nt">-perm</span> 644
-
-<span class="c"># Find all the txt files which contains word linux</span>
-<span class="nv">$find</span> <span class="nb">.</span> –name <span class="s2">"*.txt"</span> –print | xargs <span class="nb">grep</span> <span class="s2">"linux"</span>
-</code></pre></div></div>
-
-<h3 id="work-with-compressed-file">Work with compressed file</h3>
-<div class="language-shell highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># Create file1_file2.tar by compressing /home/file1 and /home/file2</span>
-<span class="nv">$tar</span> <span class="nt">-cvf</span> file1_file2.tar /home/file1 /home/file2
-
-<span class="c"># Uncompress file</span>
-<span class="nv">$tar</span> <span class="nt">-xvf</span> file1_file2.tar
-</code></pre></div></div>
-
-<h3 id="file-count-in-a-directory">File count in a directory</h3>
-<div class="language-shell highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nv">$find</span> <span class="nb">.</span> <span class="nt">-type</span> f | wc <span class="nt">-l</span>
-<span class="nv">$ls</span> <span class="nt">-laR</span> | wc <span class="nt">-l</span>
-</code></pre></div></div>
-
-<h3 id="alias-long-and-frequent-command">Alias long and frequent command</h3>
-<div class="language-shell highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># map ls -al to la</span>
-<span class="nv">$alias</span> <span class="nv">la</span><span class="o">=</span><span class="s2">"ls -al"</span>
-
-<span class="c"># i have this in my .bash_profile, i really love it</span>
-<span class="nv">$alias</span>  <span class="nv">blog</span><span class="o">=</span><span class="s2">"cd /home/surendra/abc/cde/fgh/xyz; source activate blog"</span>
-<span class="nv">$alias</span> <span class="nv">ipn</span><span class="o">=</span><span class="s2">"cd ~/Dropbox/notebooks/; source activate lab; ipython notebook "</span>
-<span class="nv">$alias</span> <span class="nv">dush</span><span class="o">=</span><span class="s2">"du -sm *|sort -n|tail"</span>
-</code></pre></div></div>
-
-<h3 id="kill-all-target-process">Kill all target process</h3>
-<div class="language-shell highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># Really handy to combine simple command to do complex task.</span>
-<span class="nv">$ps</span> <span class="nt">-ef</span> | <span class="nb">grep </span>php| awk  <span class="s1">'{print $2}'</span> | xargs <span class="nb">kill</span>
-<span class="nv">$ps</span> aux | <span class="nb">grep </span>mypattern | awk <span class="s1">'{ print $2}'</span> | xargs <span class="nb">kill</span>
-
-<span class="c"># Kill all the process associate with port 4000</span>
-<span class="nv">$lsof</span> <span class="nt">-i</span> :4000| awk <span class="s1">'{ NR&gt;1 print $2}'</span> | xargs <span class="nb">kill</span>
-</code></pre></div></div>
-
-<h3 id="executing-multiple-command-at-once">Executing multiple command at once</h3>
-<div class="language-shell highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># Run two command in sequence as if they are typed in 2 different lines</span>
-<span class="nv">$mkdir</span> dir1<span class="p">;</span> <span class="nb">cd </span>dir1
-
-<span class="c"># Execute second command if first command fails</span>
-<span class="nv">$mkdir</span> dir1 <span class="o">||</span> <span class="nb">sudo </span>mkdir dir1
-
-<span class="c"># Execute second command if first common succeed</span>
-<span class="nv">$mkdir</span> dir1 <span class="o">&amp;&amp;</span> <span class="nb">cd </span>dir1
-
-<span class="c"># Change to directory cd work/a/b/c but if the directory does not exist crate it</span>
-<span class="c"># then unzip ~/archive.tar in the location</span>
-<span class="nv">$cd</span> work/a/b/c <span class="o">||</span> mkdir <span class="nt">-p</span> work/a/b/c <span class="o">&amp;&amp;</span> <span class="nb">tar </span>xvf <span class="nt">-C</span> work/a/b/c ~/archive.tar
-</code></pre></div></div>
-
-<h3 id="crontab-for-scheduling">Crontab for scheduling</h3>
-<div class="language-shell highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># Edit the crontab</span>
-<span class="nv">$crontab</span> <span class="nt">-e</span>
-
-<span class="c"># List currnet crontab</span>
-<span class="nv">$crontab</span> <span class="nt">-l</span>
-
-<span class="c"># Run python file at desktop. */5 =&gt; every 5 minutes</span>
-<span class="c"># MIN   HOUR   MDAY  MON  DOW   COMMAND</span>
-  <span class="k">*</span>/5     <span class="k">*</span>      <span class="k">*</span>     <span class="k">*</span>    <span class="k">*</span>    python ~/Desktop/db_track.py
-
-<span class="c"># Run command at 5:00am,10:00am and 3:00pm every day</span>
-00 5,10,15,20 <span class="k">*</span> <span class="k">*</span> <span class="k">*</span>  python ~/Desktop/db_track.py
-
-<span class="c">#To remove crontag</span>
-<span class="nv">$corntab</span> <span class="nt">-r</span>
-</code></pre></div></div>
-
-<h3 id="environment-variable">Environment variable</h3>
-<div class="language-shell highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># List all environment variables</span>
-<span class="nv">$env</span>
-
-<span class="c"># Executable path</span>
-<span class="nv">$echo</span> <span class="nv">$PATH</span>
-</code></pre></div></div>
-
-<h3 id="change-mode-of-file">Change mode of file</h3>
-<div class="language-shell highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># Set file permission write, read and execute to user, group and other (777)</span>
-<span class="nv">$chmod</span> 777 file1
-
-<span class="c"># Makes the permissions of file2 the same as file1</span>
-<span class="nv">$chmod</span> <span class="nt">--reference</span> file1 file2
-</code></pre></div></div>
-
-<h3 id="command-history">Command History</h3>
-<div class="language-shell highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># Show last used commands</span>
-<span class="k">$(</span>up arrow<span class="k">)</span>
-
-<span class="c"># Latest 20 history command</span>
-<span class="nv">$history</span>  20
-
-<span class="c"># List command history containing word mysql</span>
-<span class="nv">$history</span> 500 | <span class="nb">grep </span>mysql
-
-<span class="c"># Reverse search in command history (press ctrl and r together)</span>
-<span class="nv">$Ctrl</span> + r
-
-Repeat Ctrl + r to loop through results
-
-<span class="c"># Cancel the search and restore original line</span>
-Ctrl + g
-</code></pre></div></div>
-
-<h3 id="to-see-the-usage-and-free-space-in-hard-drive">To see the usage and free space in hard drive</h3>
-<div class="language-shell highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># Show free disk space in human readable way</span>
-<span class="nv">$df</span> - h
-
-<span class="c"># Utilized system space</span>
-<span class="nv">$df</span> <span class="nt">-lP</span>| awk <span class="s1">'NR&gt;1 {sum +=$3 } END  {print "%d GiB", sum/2^20}'</span>
-
-<span class="c"># Total system space</span>
-<span class="nv">$df</span> <span class="nt">-lP</span>| awk <span class="s1">'NR&gt;1 {sum +=$2 } END  {print "%d GiB", sum/2^20}'</span>
-
-<span class="c"># How much disk storage directory "somedir" is using Much much more intuitive and readable.</span>
-<span class="nv">$du</span> <span class="nt">-sh</span> somedir
-
-<span class="c"># Get the 10 biggest files/folders for the current direcotry</span>
-<span class="nv">$du</span> <span class="nt">-s</span> <span class="k">*</span> | sort <span class="nt">-n</span> | tail
-</code></pre></div></div>
-
-<h3 id="copy-over-remote-computer">Copy over remote computer</h3>
-<div class="language-shell highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># Copy files from a local computer to a remote computer</span>
-<span class="nv">$scp</span> somefile username@server:/home/username/
-
-<span class="c"># Copy files from remote computer to local computer</span>
-<span class="nv">$scp</span> username@server:/home/username/file_name /home/local-username/file-name
-
-<span class="c"># This is really interesting and very useful, as the files copied from one server</span>
-<span class="c"># to the other,are not going to pass through your computer. The traffic is going</span>
-<span class="c"># to pass from one server to the other directly.</span>
-<span class="nv">$scp</span> user_name1@server1:/home/user_name1/file_name user_name2@server2:/home/user_name2/
-</code></pre></div></div>
-
-<h3 id="ssh-connection">SSH connection</h3>
-<div class="language-shell highlighter-rouge"><div class="highlight"><pre class="highlight"><code>ssh <span class="nt">-p</span> port number username@ip_address
-</code></pre></div></div>
-
-<h3 id="miscellaneous">Miscellaneous</h3>
-<div class="language-shell highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># Run last command as root</span>
-<span class="nv">$sudo</span> <span class="o">!!</span>
-
-<span class="c"># Clear terminal screen</span>
-<span class="nv">$ctrl</span> + l
-
-<span class="c"># Increase the font size (press control and plus together)</span>
-<span class="nv">$ctrl</span>+
-
-<span class="c"># Decrease font size (press control and minus together)</span>
-<span class="nv">$ctrl</span>-
-
-<span class="c"># Command completion (tab key)</span>
-<span class="c">#instead of typing ifconfig you can do following</span>
-<span class="nv">$ifc</span><span class="o">(</span>press tabkey<span class="o">)</span>
-
-<span class="c"># Generate a random ordered list of 20 numbers. For example to determine order of presentation</span>
-<span class="nv">$seq</span> 20 | shuf
-
-<span class="c"># Download file using commandline</span>
-<span class="nv">$wget</span> http://aaa.come/abc.pdf
-
-<span class="c"># Find location of specific **ls** command</span>
-<span class="nv">$where</span> is <span class="nb">ls</span>
-
-<span class="c"># Displays a single line description of a command</span>
-<span class="nv">$whatis</span> chmod
-<span class="nv">$whatis</span> mkdir
-
-<span class="c"># Get detailed information of system</span>
-<span class="nv">$uname</span> <span class="nt">-a</span>
-
-<span class="c"># View configuration of network interface</span>
-<span class="nv">$ifconfig</span> <span class="nt">-a</span>
-
-<span class="c"># Display the process in the system sorted by cup usage</span>
-<span class="nv">$top</span>
-
-<span class="c"># See memory information</span>
-<span class="nv">$cat</span>  /proc/memingo
-
-<span class="c"># See current date time in command line</span>
-<span class="nv">$date</span>
-
-<span class="c"># Display the top ten running processes - sorted by memory usage</span>
-<span class="c"># ps returns all running processes which are then sorted by the 4th field in numerical order and the top 10 are sent to STDOUT</span>
-<span class="nv">$ps</span> aux | sort <span class="nt">-nk</span> +4 | tail
-
-<span class="c"># Delete all files in a folder that don't match a certain file extension</span>
-<span class="nv">$rm</span> <span class="o">!(</span><span class="k">*</span>.py|<span class="k">*</span>.java|<span class="k">*</span>.sh<span class="o">)</span>
-</code></pre></div></div>
-
-<h3 id="using-hashtag-in--commands">Using hashtag in  commands</h3>
-<div class="language-shell highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># Run php command to kill the process</span>
-<span class="nv">$ps</span> <span class="nt">-ef</span> | <span class="nb">grep </span>php| awk  <span class="s1">'{print $2}'</span> | xargs <span class="nb">kill</span>
-
-<span class="c"># To run the same command we can do reverse search.</span>
-<span class="c">#However, if the command content is not unique appending hashtag may slove the issue.</span>
-<span class="nv">$ps</span> <span class="nt">-ef</span> | <span class="nb">grep </span>php| awk  <span class="s1">'{print $2}'</span> | xargs <span class="nb">kill</span> <span class="c">#kill_php</span>
-</code></pre></div></div>
-
-<h3 id="working-with-external-drives">Working with external drives</h3>
-<div class="language-shell highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># View All Mounts</span>
-<span class="nv">$mount</span>
-
-<span class="c"># See the disk logical name</span>
-<span class="nv">$sudo</span> fdisk <span class="nt">-l</span>
-
-<span class="c"># The general mount command syntax to mount a device</span>
-<span class="nv">$mount</span> <span class="nt">-t</span> <span class="nb">type </span>device destination_dir
-
-<span class="c"># Mount drive sdd1</span>
-<span class="nv">$mount</span> /dev/sdd1 /mnt
-
-<span class="c"># Unmount drive /dev/sdd1</span>
-<span class="nv">$umount</span> /dev/sdd1
-
-</code></pre></div></div>
-
-  </article>
-
-  
-
-</div>
-
-      </div>
-    </div>
-
-    <footer>
-
-  <div class="wrapper">
-    &copy; Copyright 2020 Surendra Sedhai.
-    Powered by <a href="http://jekyllrb.com/" target="_blank">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio">al-folio</a> theme.
-
-    
-  </div>
-
-</footer>
-
-
-    <!-- Load jQuery -->
-<script src="//code.jquery.com/jquery-1.12.4.min.js"></script>
-
-<!-- Load Common JS -->
-<script src="/assets/js/common.js"></script>
-
-
-<!-- Load KaTeX -->
-<link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/KaTeX/0.7.1/katex.min.css">
-<script src="//cdnjs.cloudflare.com/ajax/libs/KaTeX/0.7.1/katex.min.js"></script>
-<script src="/assets/js/katex.js"></script>
-
-
-
-
-<!-- Include custom icon fonts -->
-<link rel="stylesheet" href="/assets/css/font-awesome.min.css">
-<link rel="stylesheet" href="/assets/css/academicons.min.css">
-
-<!-- Google Analytics -->
-<script>
-(function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
-(i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
-m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
-})(window,document,'script','//www.google-analytics.com/analytics.js','ga');
-
-ga('create', 'UA-XXXXXXXX-X', 'auto');
-ga('send', 'pageview');
-</script>
-
-
-  </body>
-
-</html>
+        description: "Start from any lopsided shape, average a few values, repeat, and a bell curve appears. Watch it happen, and see why it powers polls and A/B tests.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2017/central-limit-theorem/";
+          
+        },
+      },{id: "post-simpson-39-s-paradox-better-in-every-group-worse-overall",
+        
+          title: "Simpson&#39;s Paradox: Better in Every Group, Worse Overall",
+        
+        description: "A treatment that wins for small kidney stones and for large ones, yet loses overall. See why with a seesaw you can tip.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2017/simpsons-paradox/";
+          
+        },
+      },{id: "post-visual-explanation-of-bayes-rule",
+        
+          title: "Visual Explanation of Bayes Rule",
+        
+        description: "A positive test, a 1% base rate, and why the answer is 7.8% and not 80%. See Bayes rule as counting, as area, and as odds you can update.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2017/visual-bayes/";
+          
+        },
+      },{id: "post-command-line-tips-and-tricks",
+        
+          title: "Command Line Tips and Tricks",
+        
+        description: "Shortcuts, wildcards, pipelines and cron, with a wildcard playground, a pipeline you can step through and a cron translator.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2016/command-line/";
+          
+        },
+      },{
+        id: 'social-email',
+        title: 'email',
+        section: 'Socials',
+        handler: () => {
+          window.open("mailto:%6D%65%73%75%72%65%6E%64%72%61@%67%6D%61%69%6C.%63%6F%6D", "_blank");
+        },
+      },{
+        id: 'social-scholar',
+        title: 'Google Scholar',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://scholar.google.com/citations?user=hoa4fX0AAAAJ", "_blank");
+        },
+      },{
+        id: 'social-linkedin',
+        title: 'LinkedIn',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://www.linkedin.com/in/mesurendra", "_blank");
+        },
+      },{
+        id: 'social-x',
+        title: 'X',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://twitter.com/surendra_sedhai", "_blank");
+        },
+      },{
+      id: 'light-theme',
+      title: 'Change theme to light',
+      description: 'Change the theme of the site to Light',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("light");
+      },
+    },
+    {
+      id: 'dark-theme',
+      title: 'Change theme to dark',
+      description: 'Change the theme of the site to Dark',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("dark");
+      },
+    },
+    {
+      id: 'system-theme',
+      title: 'Use system default theme',
+      description: 'Change the theme of the site to System Default',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("system");
+      },
+    },];
+
+</script> <script src="/assets/al_search/js/shortcut-key.js"></script> </body> </html>

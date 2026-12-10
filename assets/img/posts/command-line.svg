@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Terminal window">
+  <rect width="400" height="300" rx="16" fill="#1f1f23"/>
+  <rect x="40" y="45" width="320" height="210" rx="10" fill="#16161a" stroke="#2b2b31"/>
+  <rect x="40" y="45" width="320" height="30" rx="10" fill="#232329"/>
+  <circle cx="60" cy="60" r="5" fill="#ff5f57"/><circle cx="78" cy="60" r="5" fill="#febc2e"/><circle cx="96" cy="60" r="5" fill="#28c840"/>
+  <g font-family="Menlo, Consolas, monospace" font-size="15">
+    <text x="58" y="108" fill="#f07de9">$ <tspan fill="#e6e6e6">mkdir -p w/{a,b}/{src,bin}</tspan></text>
+    <text x="58" y="134" fill="#79c0ff">w</text>
+    <text x="58" y="156" fill="#8b8b96">├── <tspan fill="#79c0ff">a</tspan> ── src  bin</text>
+    <text x="58" y="178" fill="#8b8b96">└── <tspan fill="#79c0ff">b</tspan> ── src  bin</text>
+    <text x="58" y="214" fill="#f07de9">$ <tspan fill="#e6e6e6">sudo !!</tspan></text>
+  </g>
+  <rect x="140" y="226" width="9" height="16" fill="#e6e6e6"/>
+</svg>

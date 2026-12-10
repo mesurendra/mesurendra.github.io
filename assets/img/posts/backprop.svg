@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Small neural network with gradients flowing backward">
+  <rect width="400" height="300" rx="16" fill="#1f1f23"/>
+  <g stroke-linecap="round" fill="none">
+    <path d="M80 90 L200 90 M80 90 L200 210 M80 210 L200 90 M80 210 L200 210" stroke="#b509ac" stroke-width="5" opacity="0.8"/>
+    <path d="M200 90 L320 150" stroke="#e8890c" stroke-width="4"/>
+    <path d="M200 210 L320 150" stroke="#b509ac" stroke-width="7"/>
+    <path d="M300 128 L236 96" stroke="#f07de9" stroke-width="3" stroke-dasharray="2 9"/>
+    <path d="M300 172 L236 204" stroke="#f07de9" stroke-width="3" stroke-dasharray="2 9"/>
+  </g>
+  <g fill="#1f1f23" stroke-width="4">
+    <circle cx="80" cy="90" r="22" stroke="#9a9aa5"/><circle cx="80" cy="210" r="22" stroke="#9a9aa5"/>
+    <circle cx="200" cy="90" r="24" stroke="#f07de9"/><circle cx="200" cy="210" r="24" stroke="#f07de9"/>
+    <circle cx="320" cy="150" r="26" stroke="#f07de9"/>
+  </g>
+  <text x="320" y="158" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="22" fill="#e6e6e6">ŷ</text>
+  <text x="200" y="275" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="20" fill="#e6e6e6">∂E/∂w = δ · a</text>
+</svg>
