@@ -1,0 +1,217 @@
+---
+# Only the main Sass file needs front matter (the dashes are enough)
+---
+
+@charset "utf-8";
+
+/* Built-in Sass modules you’ll likely use across partials */
+@use "sass:math";
+@use "sass:string";
+
+/* Configure your design tokens BEFORE loading any of your partials.
+   Make sure `_sass/_variables.scss` declares `$max-content-width: 72rem !default;` */
+@use "variables" with (
+  $max-content-width: {{site.max_width | default: "930px"}}
+);
+
+/* Your project partials — convert these files to `@use "variables";`
+   (or `@use "variables" as *;`) inside each file and qualify variables if needed. */
+@use "themes";
+@use "layout";
+
+// Core styles organized by usage
+@use "typography";
+@use "navbar";
+@use "footer";
+@use "blog";
+@use "publications";
+@use "components";
+@use "utilities";
+
+// Other specialized styles
+@use "tabs";
+@use "teachings";
+@use "typograms";
+
+/*******************************************************************************
+ * Site look: the classic mesurendra.github.io style (dark top bar), with a blue accent.
+ * Everything above is al_folio_core 1.0.15's assets/css/main.scss, unchanged;
+ * `al-folio upgrade overrides audit` flags it when the gem's copy changes.
+ ******************************************************************************/
+
+$bar-bg: #1f1f23;
+$bar-text: rgba(255, 255, 255, 0.86);
+$bar-accent: #6ea8ff; // blue lightened for contrast on the dark bar
+
+// Blue accent for titles, links and active states, in both themes.
+:root {
+  --global-theme-color: #2563eb;
+  --global-hover-color: #2563eb;
+  --global-code-bg-color: rgba(37, 99, 235, 0.05); // the gem tints this with its old magenta
+}
+
+html[data-theme="dark"] {
+  --global-theme-color: #6ea8ff;
+  --global-hover-color: #6ea8ff;
+}
+
+// Top bar: dark in both themes. `#navbar` outranks the gem's
+// `.navbar.navbar-light .navbar-nav .nav-item .nav-link` selector.
+#navbar {
+  background-color: $bar-bg;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.18);
+  opacity: 1;
+
+  .navbar-brand,
+  .navbar-brand .font-weight-bold,
+  .navbar-nav .nav-item .nav-link,
+  #light-toggle,
+  #search-toggle {
+    color: $bar-text;
+    transition: color 0.2s ease;
+  }
+
+  .navbar-nav .nav-item .nav-link:hover,
+  .navbar-nav .nav-item.active > .nav-link,
+  .navbar-brand:hover,
+  #light-toggle:hover,
+  #search-toggle:hover .nav-link {
+    color: $bar-accent;
+  }
+
+  .navbar-nav .nav-item.active > .nav-link {
+    font-weight: 600;
+  }
+
+  .icon-bar {
+    background-color: $bar-text;
+  }
+
+  // The system-theme icon draws its two halves with pseudo-elements in the text color.
+  .fa-half-sun-moon::before,
+  .fa-half-sun-moon::after {
+    color: $bar-text;
+  }
+
+  #light-toggle:hover .fa-half-sun-moon::before,
+  #light-toggle:hover .fa-half-sun-moon::after {
+    color: $bar-accent;
+  }
+}
+
+// Footer: same dark bar as the header, in both themes.
+footer.fixed-bottom,
+footer.sticky-bottom {
+  background-color: $bar-bg;
+  color: rgba(255, 255, 255, 0.6);
+
+  a {
+    color: $bar-text;
+
+    &:hover {
+      color: $bar-accent;
+    }
+  }
+}
+
+// Page titles (your name on About, "Publications", post titles) in the text color; only the blog's "Let's explore" header stays blue.
+.post-header .post-title,
+.post-header .post-title span {
+  color: var(--global-text-color);
+}
+
+.header-bar h1 {
+  color: var(--global-theme-color);
+}
+
+.profile img {
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.18);
+  border-radius: 0.5rem;
+}
+
+// Social icons sit at the bottom of the About page, just above the footer.
+.post article:has(> .social) {
+  position: relative;
+  min-height: calc(100vh - 15rem);
+  padding-bottom: 5rem;
+
+  > .social {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+  }
+}
+
+.social .contact-icons {
+  font-size: 2.25rem;
+
+  a {
+    color: var(--global-text-color-light);
+    margin: 0 0.5rem;
+    display: inline-block;
+    transition:
+      color 0.2s ease,
+      transform 0.2s ease;
+
+    // The gem colors the glyph on `i::before`, so inherit the link color there too.
+    i,
+    i::before {
+      color: inherit;
+    }
+
+    &:hover {
+      color: var(--global-theme-color);
+      transform: translateY(-3px);
+    }
+  }
+}
+
+// Blog list: lift the post titles on hover, round the thumbnails.
+.post-list li {
+  .post-title {
+    transition: color 0.2s ease;
+
+    &:hover {
+      color: var(--global-theme-color);
+      text-decoration: none;
+    }
+  }
+
+  .card-img {
+    border-radius: 0.5rem;
+  }
+}
+
+// Posts: keyboard keys and figure captions.
+.post-content {
+  kbd {
+    display: inline-block;
+    padding: 0.1em 0.45em;
+    font-size: 0.85em;
+    line-height: 1.4;
+    color: var(--global-text-color);
+    background: var(--global-code-bg-color);
+    border: 1px solid var(--global-divider-color);
+    border-bottom-width: 2px;
+    border-radius: 0.3rem;
+    box-shadow: none;
+  }
+
+  figure.post-figure {
+    margin: 2rem 0;
+    text-align: center;
+
+    img {
+      max-width: 100%;
+      border-radius: 0.5rem;
+    }
+
+    figcaption {
+      margin-top: 0.6rem;
+      font-size: 0.9rem;
+      color: var(--global-text-color-light);
+    }
+  }
+}

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Two trend lines going down inside groups, one dashed line going up overall">
+  <rect width="400" height="300" rx="16" fill="#1f1f23"/>
+  <g fill="#3a86ff"><circle cx="60" cy="200" r="5"/><circle cx="80" cy="190" r="5"/><circle cx="100" cy="215" r="5"/><circle cx="120" cy="205" r="5"/></g>
+  <g fill="#e8890c"><circle cx="170" cy="150" r="5"/><circle cx="190" cy="140" r="5"/><circle cx="210" cy="165" r="5"/><circle cx="230" cy="155" r="5"/></g>
+  <g fill="#f07de9"><circle cx="280" cy="95" r="5"/><circle cx="300" cy="85" r="5"/><circle cx="320" cy="110" r="5"/><circle cx="340" cy="100" r="5"/></g>
+  <g stroke-width="5" stroke-linecap="round"><line x1="52" y1="196" x2="128" y2="214" stroke="#3a86ff"/><line x1="162" y1="146" x2="238" y2="164" stroke="#e8890c"/><line x1="272" y1="91" x2="348" y2="109" stroke="#f07de9"/></g>
+  <line x1="50" y1="225" x2="350" y2="75" stroke="#e6e6e6" stroke-width="3" stroke-dasharray="10 8"/>
+  <text x="200" y="270" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="22" fill="#e6e6e6">every group ↓, overall ↑</text>
+</svg>
