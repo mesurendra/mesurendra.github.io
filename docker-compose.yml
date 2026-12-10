@@ -1,0 +1,18 @@
+services:
+  jekyll:
+    image: ruby:3.2
+    working_dir: /srv/jekyll
+    volumes:
+      - .:/srv/jekyll
+      - bundle_cache:/usr/local/bundle
+    ports:
+      - "4000:4000"
+      - "35729:35729"
+    command: >
+      bash -c "apt-get update &&
+               apt-get install -y imagemagick nodejs python3-pip &&
+               bundle install &&
+               bundle exec jekyll serve --host 0.0.0.0 --livereload"
+
+volumes:
+  bundle_cache:
